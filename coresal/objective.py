@@ -52,11 +52,13 @@ def region_loss(pack, y):
     scene_loss = bce(scene, present)
     total = 0.0
     for s in SCALES:
-        q, l, u = regions[s]
+        q, lower, upper = regions[s]
         truth = avg(y, s)
         local = (truth > 0.0).float()
         total = (
-            total + bce(q, local) + 4.0 * (pinball(truth, l, 0.10) + pinball(truth, u, 0.90))
+            total
+            + bce(q, local)
+            + 4.0 * (pinball(truth, lower, 0.10) + pinball(truth, upper, 0.90))
         )
     return total / 3.0 + 0.15 * scene_loss
 

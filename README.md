@@ -2,7 +2,7 @@
 
 **Coverage-Guided Diffusion Refinement for Salient Object Detection in Optical Remote Sensing Images**
 
-[Model weights and predictions](https://github.com/zguo5284-svg/CoReSal/releases/tag/v1.0.0) · [Experiment index](results/index.csv) · [Results guide](results/README.md) · [Reproduction protocol](docs/reproduction.md)
+[Model weights and predictions](https://github.com/zguo5284-svg/CoReSal/releases/tag/v1.0.0) · [17 checkpoints](results/provenance/README.md) · [Experiment index](results/index.csv) · [Results guide](results/README.md) · [Reproduction protocol](docs/reproduction.md)
 
 CoReSal predicts how much foreground belongs in a region and where it should be placed. A single RGB encoding conditions the diffusion decoder. Coverage intervals at three spatial scales constrain the correction, and explicit error supervision trains the model to distinguish missing foreground from excess response. The last three denoising steps can adjust foreground mass and redistribute it within a region.
 
@@ -59,6 +59,20 @@ python predict.py --dataset EORSSD --images data/EORSSD/test/Imgs \
   --weights weights/CoReSal-EORSSD.safetensors --out predictions/EORSSD_C_42
 python evaluate.py --dataset EORSSD data/EORSSD/test/GT predictions/EORSSD_C_42
 ```
+
+### Repeat a named experiment
+
+Use a run ID from the [index](results/index.csv). The first command prints the required files without running the model. The second checks the weight digest, predicts the target test images and writes the four differences from the archived scores to `runs/tests/EORSSD_C_42/comparison.json`.
+
+```bash
+python reproduce.py EORSSD_C_42 --plan
+python reproduce.py EORSSD_C_42 --weights weights --data data
+python verify_results.py --downloads weights
+```
+
+Use `EORSSD_I00_42` to switch off both forms of correction on the frozen EORSSD C model, `noise-46-R0` to vary inference noise, or `transfer-ORSI-4199-C` to test the ORSI-4199 model on EORSSD.
+
+### Train from the backbone initialization
 
 For training, prepare the official training images and PNG masks with matching stems in `Imgs/` and `GT/`. Place the original ImageNet PVT-v2-B4-M initialization in `weights/`. The [protocol](docs/reproduction.md) links the data and initialization sources and explains the ablations.
 

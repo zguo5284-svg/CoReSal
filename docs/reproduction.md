@@ -92,3 +92,16 @@ python predict.py --dataset EORSSD --variant C --images data/EORSSD/test/Imgs \
 - **Export.** Restore original resolution with bilinear interpolation. Apply image-wise min–max normalization, multiply by 256, clip to [0, 255] and truncate to uint8. Constant predictions map to zero. F uses a ≥ threshold and E uses a strict > threshold following the reference evaluator. β² = 0.3 and α = 0.5.
 
 The evaluation script checks the official image counts. Differences in CUDA kernels, Pillow, OpenCV, precision and preprocessing can affect retraining or new sampling. To verify the historical numbers exactly, score the released 8-bit maps with the original masks.
+
+## Integrity and local tests
+
+The [checkpoint directory](../results/provenance/README.md) maps all training runs to release filenames. The 17 public states were exported as tensors only, then reloaded and compared element by element with the original epoch-150 tensors. The release was tested with CPU forward passes on all states, small-batch gradient checks for each training configuration and all 11 inference interventions. The historical experiment records come from the original GPU runs.
+
+```bash
+python -m unittest discover -s tests -v
+python verify_results.py
+python verify_results.py --downloads downloads
+python reproduce.py trace10_step08 --plan
+```
+
+The unit tests cover conservation under redistribution, coverage bounds, peak protection, direction agreement, threshold conventions, image seeding and checkpoint selection. They need the inference dependencies and no dataset. The results checker only needs the Python standard library. The optional download check verifies the SHA-256 of every recognized file in the selected directory.
