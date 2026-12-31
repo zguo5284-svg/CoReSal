@@ -1,0 +1,7 @@
+source,split,n,same_file,same_pixels,similar_only,matched_pairs,matched_target_ids
+EORSSD,train,1400,1,1,1,2,2
+EORSSD,test,600,1,1,0,1,1
+ORSSD,train,600,0,0,2,2,2
+ORSSD,test,200,35,36,166,202,200
+ORSI-4199,train,2000,0,0,0,0,0
+ORSI-4199,test,2199,0,0,0,0,0

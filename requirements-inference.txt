@@ -1,0 +1,5 @@
+# CPU smoke-test stack for Python 3.12. No training or CUDA dependencies.
+torch==2.7.1
+numpy==1.26.4
+Pillow>=10.0.0
+safetensors==0.5.3

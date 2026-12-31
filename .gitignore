@@ -1,0 +1,25 @@
+# Local dependencies, private data and training state
+/external/
+/data/
+/runs/
+/weights/
+/downloads/
+/predictions/
+/.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.safetensors
+*.zip
+*.npz
+*.partial
+.env*
+*.pem
+*.key
+*.log
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
